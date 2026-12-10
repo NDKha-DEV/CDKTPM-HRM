@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Hrm.Attendance/Hrm.Attendance.csproj" />
+    <Project Path="src/Hrm.Employee.Contracts/Hrm.Employee.Contracts.csproj" />
+    <Project Path="src/Hrm.Employee/Hrm.Employee.csproj" />
+    <Project Path="src/Hrm.Host/Hrm.Host.csproj" />
+    <Project Path="src/Hrm.Leave.Contracts/Hrm.Leave.Contracts.csproj" />
+    <Project Path="src/Hrm.Leave/Hrm.Leave.csproj" />
+    <Project Path="src/Hrm.Tests/Hrm.Tests.csproj" />
+  </Folder>
+</Solution>

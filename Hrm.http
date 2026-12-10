@@ -1,0 +1,78 @@
+@baseUrl = http://localhost:5090
+@employeeId = 1
+@leaveRequestId = 1
+@date = 2027-01-15
+
+### List employees
+GET {{baseUrl}}/api/employees
+
+### Get employee
+GET {{baseUrl}}/api/employees/{{employeeId}}
+
+### Create employee
+POST {{baseUrl}}/api/employees
+Content-Type: application/json
+
+{
+  "employeeCode": "HRM-001",
+  "fullName": "Nguyen An",
+  "email": "nguyen.an@example.test"
+}
+
+### Update employee (employeeCode is intentionally not accepted)
+PUT {{baseUrl}}/api/employees/{{employeeId}}
+Content-Type: application/json
+
+{
+  "fullName": "Nguyen An Updated",
+  "email": "an.updated@example.test"
+}
+
+### List leave requests
+GET {{baseUrl}}/api/leave-requests
+
+### Get leave request
+GET {{baseUrl}}/api/leave-requests/{{leaveRequestId}}
+
+### Create leave request
+POST {{baseUrl}}/api/leave-requests
+Content-Type: application/json
+
+{
+  "employeeId": {{employeeId}},
+  "startDate": "{{date}}",
+  "endDate": "{{date}}"
+}
+
+### Approve leave request
+POST {{baseUrl}}/api/leave-requests/{{leaveRequestId}}/approve
+Content-Type: application/json
+
+{
+  "processedByEmployeeId": {{employeeId}}
+}
+
+### Reject a different pending leave request
+POST {{baseUrl}}/api/leave-requests/{{leaveRequestId}}/reject
+Content-Type: application/json
+
+{
+  "processedByEmployeeId": {{employeeId}}
+}
+
+### Record attendance
+POST {{baseUrl}}/api/attendance
+Content-Type: application/json
+
+{
+  "employeeId": {{employeeId}},
+  "date": "{{date}}",
+  "checkInTime": "08:30:00",
+  "checkOutTime": "17:00:00"
+}
+
+### View attendance and leave-derived status
+GET {{baseUrl}}/api/attendance?date={{date}}
+
+### Invalid employee (expected 404)
+GET {{baseUrl}}/api/employees/2147483647

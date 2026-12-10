@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/spike/" />
+  <Folder Name="/spike/S2BoundaryCheck/">
+    <Project Path="spike/S2BoundaryCheck/Employee.Contracts/Employee.Contracts.csproj" />
+    <Project Path="spike/S2BoundaryCheck/Employee.Implementation/Employee.Implementation.csproj" />
+    <Project Path="spike/S2BoundaryCheck/Leave.Contracts/Leave.Contracts.csproj" />
+    <Project Path="spike/S2BoundaryCheck/Leave.Implementation/Leave.Implementation.csproj" />
+    <Project Path="spike/S2BoundaryCheck/S2BoundaryTests/S2BoundaryTests.csproj" />
+  </Folder>
+</Solution>
