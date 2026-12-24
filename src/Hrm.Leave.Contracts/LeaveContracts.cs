@@ -43,24 +43,6 @@ public sealed record ApprovedLeaveResponse(
     DateOnly StartDate,
     DateOnly EndDate);
 
-/// <summary>Leave request operations exposed through the module boundary.</summary>
-public interface ILeaveService
-{
-    Task<IReadOnlyList<LeaveRequestResponse>> GetAllAsync(CancellationToken cancellationToken);
-    Task<LeaveRequestResponse?> GetByIdAsync(int id, CancellationToken cancellationToken);
-    Task<LeaveRequestResponse> CreateAsync(
-        CreateLeaveRequest request,
-        CancellationToken cancellationToken);
-    Task<LeaveRequestResponse> ApproveAsync(
-        int id,
-        int processedByEmployeeId,
-        CancellationToken cancellationToken);
-    Task<LeaveRequestResponse> RejectAsync(
-        int id,
-        int processedByEmployeeId,
-        CancellationToken cancellationToken);
-}
-
 /// <summary>Approved leave lookup used by attendance without accessing leave persistence.</summary>
 public interface ILeaveDirectory
 {

@@ -39,16 +39,3 @@ public interface IEmployeeDirectory
     Task<EmployeeResponse?> GetByIdAsync(int id, CancellationToken cancellationToken);
     Task<bool> ExistsAsync(int id, CancellationToken cancellationToken);
 }
-
-/// <summary>Employee API operations and the read-only directory shared with other modules.</summary>
-public interface IEmployeeService : IEmployeeDirectory
-{
-    Task<EmployeeResponse> CreateAsync(
-        CreateEmployeeRequest request,
-        CancellationToken cancellationToken);
-
-    Task<EmployeeResponse> UpdateAsync(
-        int id,
-        UpdateEmployeeRequest request,
-        CancellationToken cancellationToken);
-}

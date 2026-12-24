@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HRM – Trang demo Modular Monolith</title>
+    <style>
+      :root {
+        --navy: #12284c;
+        --blue: #3b82c4;
+        --tint: #eaf3fb;
+        --line: #d3deec;
+        --ink: #1f2d3d;
+        --mute: #5b6b7f;
+        --bad: #a33a3a;
+        --font: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        font: 15px/1.45 var(--font);
+        color: var(--ink);
+        background: #f4f7fb;
+        padding: 1.2rem 1.5rem 2rem;
+      }
+      header.top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+      h1 {
+        font-size: 1.5rem;
+        color: var(--navy);
+      }
+      header p {
+        color: var(--mute);
+        font-size: 0.9rem;
+      }
+      a {
+        color: var(--blue);
+        font-weight: 600;
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        align-items: start;
+      }
+      @media (max-width: 1100px) {
+        .cols {
+          grid-template-columns: 1fr;
+        }
+      }
+      .panel {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 1rem 1.1rem;
+      }
+      .panel h2 {
+        font-size: 1.1rem;
+        color: var(--navy);
+      }
+      .where {
+        font-size: 0.8rem;
+        color: var(--mute);
+        margin: 0.15rem 0 0.8rem;
+      }
+      .where code,
+      .trace code {
+        font:
+          0.85em Consolas,
+          monospace;
+        background: #f1f5fa;
+        border-radius: 4px;
+        padding: 0 0.3rem;
+        color: var(--navy);
+      }
+      label {
+        display: block;
+        font-size: 0.8rem;
+        color: var(--mute);
+        margin: 0.5rem 0 0.15rem;
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 0.45rem 0.55rem;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font: inherit;
+        background: #fff;
+      }
+      input:disabled {
+        background: #f1f5fa;
+        color: var(--mute);
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6rem;
+      }
+      .btns {
+        display: flex;
+        gap: 0.5rem;
+        margin: 0.8rem 0 0.3rem;
+        flex-wrap: wrap;
+      }
+      button {
+        font: 600 0.85rem var(--font);
+        padding: 0.45rem 0.8rem;
+        border-radius: 6px;
+        border: 1px solid var(--navy);
+        background: var(--navy);
+        color: #fff;
+        cursor: pointer;
+      }
+      button.alt {
+        background: #fff;
+        color: var(--navy);
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      button.sm {
+        padding: 0.2rem 0.55rem;
+        font-size: 0.78rem;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 1px;
+      }
+      .msg {
+        min-height: 1.2rem;
+        font-size: 0.82rem;
+        color: var(--mute);
+      }
+      .msg.bad {
+        color: var(--bad);
+      }
+      .msg.ok {
+        color: var(--navy);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+        margin-top: 0.5rem;
+      }
+      th {
+        text-align: left;
+        color: var(--mute);
+        font-weight: 600;
+        border-bottom: 1px solid var(--line);
+        padding: 0.3rem 0.35rem;
+      }
+      td {
+        padding: 0.35rem;
+        border-bottom: 1px solid #edf2f8;
+        vertical-align: middle;
+      }
+      tr.pick {
+        cursor: pointer;
+      }
+      tr.pick:hover td,
+      tr.sel td {
+        background: var(--tint);
+      }
+      .empty {
+        color: var(--mute);
+        font-size: 0.85rem;
+        padding: 0.6rem 0;
+      }
+      .badge {
+        display: inline-block;
+        border-radius: 99px;
+        padding: 0.05rem 0.6rem;
+        font-size: 0.78rem;
+        font-weight: 600;
+        border: 1px solid var(--line);
+        white-space: nowrap;
+      }
+      .b-Pending {
+        background: #fff;
+        color: var(--mute);
+      }
+      .b-Approved {
+        background: var(--tint);
+        color: var(--navy);
+        border-color: #b9d3ee;
+      }
+      .b-Rejected {
+        background: #f3f4f6;
+        color: var(--bad);
+      }
+      .s-att {
+        background: var(--navy);
+        color: #fff;
+        border-color: var(--navy);
+      }
+      .s-leave {
+        background: var(--tint);
+        color: var(--navy);
+        border-color: #b9d3ee;
+      }
+      .s-none {
+        background: #fff;
+        color: var(--mute);
+      }
+      .logwrap {
+        margin-top: 1rem;
+      }
+      .logwrap h2 {
+        font-size: 1.1rem;
+        color: var(--navy);
+      }
+      #log {
+        margin-top: 0.5rem;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        max-height: 15rem;
+        overflow: auto;
+      }
+      .entry {
+        display: grid;
+        grid-template-columns: 4.5rem 3.2rem 1fr;
+        gap: 0.2rem 0.7rem;
+        padding: 0.5rem 0.8rem;
+        border-bottom: 1px solid #edf2f8;
+        font-size: 0.85rem;
+      }
+      .entry:last-child {
+        border: 0;
+      }
+      .entry .st {
+        font-weight: 700;
+        color: var(--navy);
+      }
+      .entry.err .st {
+        color: var(--bad);
+      }
+      .entry .url {
+        font:
+          0.85em Consolas,
+          monospace;
+      }
+      .trace {
+        grid-column: 3;
+        color: var(--mute);
+        font-size: 0.82rem;
+      }
+      .trace .mod {
+        display: inline-block;
+        border: 1px solid #b9d3ee;
+        background: var(--tint);
+        color: var(--navy);
+        border-radius: 4px;
+        padding: 0 0.4rem;
+        font-weight: 600;
+        margin-right: 0.3rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1>HRM – Trang demo Modular Monolith</h1>
+        <p>
+          Trang này chỉ gọi API, không chứa nghiệp vụ. Mỗi lời gọi được ghi lại
+          cùng thành phần source xử lý nó.
+        </p>
+      </div>
+      <a href="/swagger">Mở tài liệu API (Scalar)</a>
+    </header>
+
+    <div class="cols">
+      <section class="panel" id="p-emp">
+        <h2>Nhân viên</h2>
+        <p class="where">
+          Module Employee: <code>Hrm.Employee</code>, schema
+          <code>employee</code>
+        </p>
+        <label for="e-code">Mã nhân viên</label
+        ><input id="e-code" placeholder="NV001" maxlength="30" />
+        <label for="e-name">Họ và tên</label
+        ><input id="e-name" maxlength="150" /> <label for="e-mail">Email</label
+        ><input id="e-mail" type="email" maxlength="254" />
+        <div class="btns">
+          <button id="e-create">Tạo nhân viên</button
+          ><button id="e-update" class="alt" disabled>
+            Cập nhật nhân viên đã chọn</button
+          ><button id="e-clear" class="alt">Bỏ chọn</button>
+        </div>
+        <p class="msg" id="m-emp"></p>
+        <div id="e-list"></div>
+      </section>
+
+      <section class="panel" id="p-leave">
+        <h2>Nghỉ phép</h2>
+        <p class="where">
+          Module Leave: <code>Hrm.Leave</code>, schema <code>leave</code>
+        </p>
+        <label for="l-emp">Nhân viên xin nghỉ</label
+        ><select id="l-emp"></select>
+        <div class="pair">
+          <div>
+            <label for="l-start">Từ ngày</label
+            ><input id="l-start" type="date" />
+          </div>
+          <div>
+            <label for="l-end">Đến ngày</label><input id="l-end" type="date" />
+          </div>
+        </div>
+        <div class="btns"><button id="l-create">Tạo đơn nghỉ phép</button></div>
+        <label for="l-by">Người xử lý đơn</label
+        ><select id="l-by"></select>
+        <p class="msg" id="m-leave"></p>
+        <div id="l-list"></div>
+      </section>
+
+      <section class="panel" id="p-att">
+        <h2>Chấm công</h2>
+        <p class="where">
+          Module Attendance: <code>Hrm.Attendance</code>, schema
+          <code>attendance</code>
+        </p>
+        <label for="a-emp">Nhân viên</label
+        ><select id="a-emp"></select>
+        <div class="pair">
+          <div>
+            <label for="a-date">Ngày</label><input id="a-date" type="date" />
+          </div>
+          <div>
+            <label for="a-in">Giờ vào</label
+            ><input id="a-in" type="time" value="08:30" />
+          </div>
+        </div>
+        <label for="a-out">Giờ ra (có thể để trống)</label
+        ><input id="a-out" type="time" />
+        <div class="btns">
+          <button id="a-record">Ghi nhận chấm công</button>
+        </div>
+        <hr
+          style="border: 0; border-top: 1px solid var(--line); margin: 0.8rem 0"
+        />
+        <label for="q-date">Truy vấn trạng thái theo ngày</label
+        ><input id="q-date" type="date" />
+        <div class="btns">
+          <button id="a-query">Truy vấn trạng thái</button>
+        </div>
+        <p class="msg" id="m-att"></p>
+        <div id="a-list"></div>
+      </section>
+    </div>
+
+    <section class="logwrap">
+      <h2>Nhật ký lời gọi API và thành phần source xử lý</h2>
+      <div id="log">
+        <p class="empty" style="padding: 0.8rem">
+          Chưa có lời gọi nào. Thực hiện một thao tác ở trên để xem.
+        </p>
+      </div>
+    </section>
+
+    <script>
+      const $ = (s) => document.querySelector(s);
+      const esc = (t) =>
+        String(t ?? "").replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      const today = new Date().toISOString().slice(0, 10);
+      ["l-start", "l-end", "a-date", "q-date"].forEach(
+        (id) => ($("#" + id).value = today),
+      );
+      let emps = [],
+        leaves = [],
+        picked = null,
+        logCount = 0;
+
+      function addLog(method, url, status, mod, trace, err) {
+        const box = $("#log");
+        if (!logCount) box.innerHTML = "";
+        logCount++;
+        const ok = typeof status === "number" && status < 400;
+        const el = document.createElement("div");
+        el.className = "entry" + (ok ? "" : " err");
+        el.innerHTML = `<span>${new Date().toLocaleTimeString("vi-VN")}</span><span class="st">${esc(status)}</span><span><b>${method}</b> <span class="url">${esc(url)}</span></span><span class="trace"><span class="mod">${esc(mod)}</span>${trace}${err ? "<br>" + esc(err) : ""}</span>`;
+        box.prepend(el);
+      }
+      async function call(method, url, body, mod, trace) {
+        let res,
+          data = null;
+        try {
+          res = await fetch(url, {
+            method,
+            headers: body ? { "Content-Type": "application/json" } : {},
+            body: body ? JSON.stringify(body) : undefined,
+          });
+          const t = await res.text();
+          data = t ? JSON.parse(t) : null;
+        } catch (e) {
+          addLog(method, url, "lỗi mạng", mod, trace, String(e));
+          throw new Error("Không kết nối được tới API.");
+        }
+        const err = res.ok
+          ? ""
+          : data?.detail ||
+            (data?.errors
+              ? Object.values(data.errors).flat().join("; ")
+              : data?.title) ||
+            "Yêu cầu bị từ chối.";
+        addLog(method, url, res.status, mod, trace, err);
+        if (!res.ok) throw new Error(err);
+        return data;
+      }
+      const c = (t) => `<code>${t}</code>`;
+      async function act(msgId, fn, okText) {
+        const m = $("#" + msgId);
+        m.className = "msg";
+        m.textContent = "";
+        try {
+          await fn();
+          m.className = "msg ok";
+          m.textContent = okText || "";
+        } catch (e) {
+          m.className = "msg bad";
+          m.textContent = e.message;
+        }
+      }
+      const label = (e) => `${e.employeeCode} – ${e.fullName}`;
+      const nameOf = (id) => {
+        const e = emps.find((x) => x.id === id);
+        return e ? label(e) : "#" + id;
+      };
+      const fmt = (d) => d.split("-").reverse().join("/");
+
+      /* ---- Employee ---- */
+      async function loadEmps() {
+        emps = await call(
+          "GET",
+          "/api/employees",
+          null,
+          "Employee",
+          `${c("EmployeeService.GetAllAsync")}`,
+        );
+        renderEmps();
+      }
+      function renderEmps() {
+        $("#e-list").innerHTML = emps.length
+          ? `<table><tr><th>Mã</th><th>Họ tên</th><th>Email</th></tr>${emps.map((e) => `<tr class="pick${e.id === picked ? " sel" : ""}" data-id="${e.id}"><td>${esc(e.employeeCode)}</td><td>${esc(e.fullName)}</td><td>${esc(e.email)}</td></tr>`).join("")}</table>`
+          : '<p class="empty">Chưa có nhân viên. Tạo nhân viên đầu tiên ở trên.</p>';
+        const opts =
+          emps
+            .map((e) => `<option value="${e.id}">${esc(label(e))}</option>`)
+            .join("") || '<option value="">(chưa có nhân viên)</option>';
+        ["l-emp", "l-by", "a-emp"].forEach((id) => {
+          const s = $("#" + id),
+            v = s.value;
+          s.innerHTML = opts;
+          if (v) s.value = v;
+        });
+      }
+      $("#e-list").onclick = (ev) => {
+        const tr = ev.target.closest("tr.pick");
+        if (!tr) return;
+        picked = +tr.dataset.id;
+        const e = emps.find((x) => x.id === picked);
+        $("#e-code").value = e.employeeCode;
+        $("#e-code").disabled = true;
+        $("#e-name").value = e.fullName;
+        $("#e-mail").value = e.email;
+        $("#e-update").disabled = false;
+        renderEmps();
+      };
+      function clearEmp() {
+        picked = null;
+        ["e-code", "e-name", "e-mail"].forEach((i) => ($("#" + i).value = ""));
+        $("#e-code").disabled = false;
+        $("#e-update").disabled = true;
+        renderEmps();
+      }
+      $("#e-clear").onclick = clearEmp;
+      $("#e-create").onclick = () =>
+        act(
+          "m-emp",
+          async () => {
+            await call(
+              "POST",
+              "/api/employees",
+              {
+                employeeCode: $("#e-code").value.trim(),
+                fullName: $("#e-name").value.trim(),
+                email: $("#e-mail").value.trim(),
+              },
+              "Employee",
+              `${c("EmployeeEndpoints")} gọi ${c("EmployeeService.CreateAsync")}`,
+            );
+            clearEmp();
+            await loadEmps();
+          },
+          "Đã tạo nhân viên.",
+        );
+      $("#e-update").onclick = () =>
+        act(
+          "m-emp",
+          async () => {
+            await call(
+              "PUT",
+              "/api/employees/" + picked,
+              {
+                fullName: $("#e-name").value.trim(),
+                email: $("#e-mail").value.trim(),
+              },
+              "Employee",
+              `${c("EmployeeService.UpdateAsync")}`,
+            );
+            await loadEmps();
+          },
+          "Đã cập nhật nhân viên. Mã nhân viên không đổi.",
+        );
+
+      /* ---- Leave ---- */
+      async function loadLeaves() {
+        leaves = await call(
+          "GET",
+          "/api/leave-requests",
+          null,
+          "Leave",
+          `${c("LeaveService.GetAllAsync")}`,
+        );
+        const vi = {
+          Pending: "Chờ duyệt",
+          Approved: "Đã duyệt",
+          Rejected: "Từ chối",
+        };
+        $("#l-list").innerHTML = leaves.length
+          ? `<table><tr><th>Nhân viên</th><th>Thời gian</th><th>Trạng thái</th><th></th></tr>${leaves.map((l) => `<tr><td>${esc(nameOf(l.employeeId))}</td><td>${fmt(l.startDate)} – ${fmt(l.endDate)}</td><td><span class="badge b-${l.status}">${vi[l.status] || l.status}</span></td><td>${l.status === "Pending" ? `<button class="sm" data-act="approve" data-id="${l.id}">Duyệt</button> <button class="sm alt" data-act="reject" data-id="${l.id}">Từ chối</button>` : ""}</td></tr>`).join("")}</table>`
+          : '<p class="empty">Chưa có đơn nghỉ phép.</p>';
+      }
+      $("#l-create").onclick = () =>
+        act(
+          "m-leave",
+          async () => {
+            await call(
+              "POST",
+              "/api/leave-requests",
+              {
+                employeeId: +$("#l-emp").value,
+                startDate: $("#l-start").value,
+                endDate: $("#l-end").value,
+              },
+              "Leave",
+              `${c("LeaveService.CreateAsync")} hỏi ${c("IEmployeeDirectory.ExistsAsync")} (Employee.Contracts)`,
+            );
+            await loadLeaves();
+          },
+          "Đã tạo đơn, trạng thái chờ duyệt.",
+        );
+      $("#l-list").onclick = (ev) => {
+        const b = ev.target.closest("button[data-act]");
+        if (!b) return;
+        const a = b.dataset.act;
+        act(
+          "m-leave",
+          async () => {
+            await call(
+              "POST",
+              `/api/leave-requests/${b.dataset.id}/${a}`,
+              { processedByEmployeeId: +$("#l-by").value },
+              "Leave",
+              `${c(a === "approve" ? "LeaveService.ApproveAsync" : "LeaveService.RejectAsync")} hỏi ${c("IEmployeeDirectory.ExistsAsync")} (Employee.Contracts)`,
+            );
+            await loadLeaves();
+          },
+          a === "approve" ? "Đã duyệt đơn." : "Đã từ chối đơn.",
+        );
+      };
+
+      /* ---- Attendance ---- */
+      $("#a-record").onclick = () =>
+        act(
+          "m-att",
+          async () => {
+            const t = (v) => (v ? (v.length === 5 ? v + ":00" : v) : null);
+            await call(
+              "POST",
+              "/api/attendance",
+              {
+                employeeId: +$("#a-emp").value,
+                date: $("#a-date").value,
+                checkInTime: t($("#a-in").value),
+                checkOutTime: t($("#a-out").value),
+              },
+              "Attendance",
+              `${c("AttendanceService.RecordAsync")} hỏi ${c("IEmployeeDirectory.GetByIdAsync")} (Employee.Contracts)`,
+            );
+          },
+          "Đã ghi nhận chấm công.",
+        );
+      $("#a-query").onclick = () =>
+        act(
+          "m-att",
+          async () => {
+            const d = $("#q-date").value;
+            const rows = await call(
+              "GET",
+              "/api/attendance?date=" + d,
+              null,
+              "Attendance",
+              `${c("AttendanceService.GetForDateAsync")}: nhân viên từ ${c("IEmployeeDirectory.GetAllAsync")}, nghỉ phép từ ${c("ILeaveDirectory.GetApprovedForDateAsync")}`,
+            );
+            const cls = {
+              "Đã chấm công": "s-att",
+              "Nghỉ phép đã duyệt": "s-leave",
+              "Chưa có dữ liệu": "s-none",
+            };
+            $("#a-list").innerHTML = rows.length
+              ? `<table><tr><th>Nhân viên</th><th>Trạng thái</th><th>Vào – ra</th></tr>${rows.map((r) => `<tr><td>${esc(r.employeeCode)} – ${esc(r.fullName)}</td><td><span class="badge ${cls[r.status] || ""}">${esc(r.status)}</span></td><td>${r.checkInTime ? r.checkInTime.slice(0, 5) : ""}${r.checkOutTime ? " – " + r.checkOutTime.slice(0, 5) : ""}</td></tr>`).join("")}</table>`
+              : '<p class="empty">Chưa có nhân viên để truy vấn.</p>';
+          },
+          "",
+        );
+
+      (async () => {
+        try {
+          await loadEmps();
+          await loadLeaves();
+        } catch (e) {
+          $("#m-emp").className = "msg bad";
+          $("#m-emp").textContent = e.message;
+        }
+      })();
+    </script>
+  </body>
+</html>
